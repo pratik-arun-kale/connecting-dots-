@@ -30,6 +30,8 @@ concurrency:
 
 env:
   PYTHON_VERSION: "3.12"
+  # Settings refuse to load without one; nothing here signs a token.
+  JWT_SECRET_KEY: ci-only-secret-not-used-anywhere-real-0123456789abcdef
 
 jobs:
   retrieval:
