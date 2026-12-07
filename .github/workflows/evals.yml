@@ -1,0 +1,109 @@
+name: Evals
+
+# Retrieval quality on the labelled questions (docs/EVAL_PLAN.md, E1), on
+# CI's own Postgres with pgvector: no Neon, no OpenAI.
+#
+# Runs on pushes to eval/** branches that touch search or the evaluation,
+# and on demand. The report is on the run's summary page and in the
+# "retrieval-report" artifact. When the branch has no baseline yet, or the
+# manual run asks for one, the job commits evals/baselines/retrieval.{json,md}
+# back to the branch; the pytest gate (tests/evals/test_retrieval_quality.py)
+# compares later changes against it.
+
+on:
+  push:
+    branches: ["eval/**"]
+    paths:
+      - "services/api/evals/**"
+      - "services/api/app/core/rag/**"
+      - ".github/workflows/evals.yml"
+  workflow_dispatch:
+    inputs:
+      save_baseline:
+        description: "Commit the results as the new baseline"
+        type: boolean
+        default: false
+
+concurrency:
+  group: evals-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  retrieval:
+    name: Retrieval eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write # only to commit the baseline back to an eval branch
+    defaults:
+      run:
+        working-directory: services/api
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.0-pg16
+        env:
+          POSTGRES_DB: evals
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s
+          --health-timeout 3s --health-retries 10
+    env:
+      APP_ENV: development
+      POSTGRES_HOST: localhost
+      POSTGRES_DB: evals
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      EVAL_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/evals
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: |
+            services/api/requirements.txt
+            services/api/requirements-dev.txt
+      - name: Install (CPU-only torch keeps the install small)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+
+      - name: Decide whether to save a baseline
+        id: mode
+        run: |
+          if [ "${{ inputs.save_baseline }}" = "true" ] || [ ! -f evals/baselines/retrieval.json ]; then
+            echo "save=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "save=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run the retrieval eval
+        run: |
+          set -o pipefail
+          python -m evals.run_retrieval ${{ steps.mode.outputs.save == 'true' && '--save-baseline' || '' }} | tee eval-output.txt
+          cat evals/reports/retrieval-*.md >> "$GITHUB_STEP_SUMMARY"
+          { echo; echo '```'; tail -n 30 eval-output.txt | grep -A30 -E "^(Below baseline|Within the baseline)" || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retrieval-report
+          path: |
+            services/api/evals/reports/
+            services/api/evals/baselines/
+          if-no-files-found: ignore
+
+      - name: Commit the baseline to the eval branch
+        if: steps.mode.outputs.save == 'true' && startsWith(github.ref, 'refs/heads/eval/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add evals/baselines/retrieval.json evals/baselines/retrieval.md
+          git diff --cached --quiet && { echo "baseline unchanged"; exit 0; }
+          git commit -m "Evals: retrieval baseline from CI run ${{ github.run_id }}"
+          git push
