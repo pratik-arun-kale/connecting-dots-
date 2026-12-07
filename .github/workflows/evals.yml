@@ -85,9 +85,16 @@ jobs:
       - name: Run the retrieval eval
         run: |
           set -o pipefail
-          python -m evals.run_retrieval ${{ steps.mode.outputs.save == 'true' && '--save-baseline' || '' }} | tee eval-output.txt
+          python -m evals.run_retrieval ${{ steps.mode.outputs.save == 'true' && '--save-baseline' || '' }} 2>&1 | tee eval-output.txt
           cat evals/reports/retrieval-*.md >> "$GITHUB_STEP_SUMMARY"
           { echo; echo '```'; tail -n 30 eval-output.txt | grep -A30 -E "^(Below baseline|Within the baseline)" || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      # Job logs need a GitHub login even on a public repo; annotations don't.
+      - name: Show the error as an annotation
+        if: failure()
+        run: |
+          msg=$(tail -n 40 eval-output.txt 2>/dev/null | sed 's/%/%25/g' | awk '{printf "%s%%0A", $0}')
+          echo "::error title=Retrieval eval failed::${msg:-no output captured}"
 
       - uses: actions/upload-artifact@v4
         if: always()
