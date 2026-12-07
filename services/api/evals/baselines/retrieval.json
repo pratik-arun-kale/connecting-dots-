@@ -1,0 +1,588 @@
+{
+ "gate": {
+  "ask.context_recall": 0.9732704402515724,
+  "ask.mrr": 0.9654088050314465,
+  "ask.recall@5": 0.9811320754716981,
+  "refusal.unanswerable_low": 0.7142857142857143,
+  "search.recall@5": 0.6619496855345912
+ },
+ "per_question": {
+  "db-001": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-002": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-003": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-004": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-005": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-006": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-007": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-008": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-009": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-010": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-011": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-012": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-013": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-014": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-015": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-016": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-017": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-018": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-019": {
+   "ask_rank": 1,
+   "confidence": "MEDIUM"
+  },
+  "db-020": {
+   "ask_rank": 2,
+   "confidence": "LOW"
+  },
+  "db-021": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "db-022": {
+   "ask_rank": 3,
+   "confidence": "LOW"
+  },
+  "db-023": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-024": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "db-025": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "db-026": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-027": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "db-028": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "db-029": {
+   "ask_rank": null,
+   "confidence": "LOW"
+  },
+  "db-030": {
+   "ask_rank": null,
+   "confidence": "LOW"
+  },
+  "db-031": {
+   "ask_rank": null,
+   "confidence": "LOW"
+  },
+  "db-032": {
+   "ask_rank": null,
+   "confidence": "LOW"
+  },
+  "rag-001": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-002": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-003": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-004": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-005": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-006": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-007": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-008": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-009": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-010": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-011": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-012": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-013": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-014": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-015": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-016": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-017": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-018": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-019": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "rag-020": {
+   "ask_rank": 2,
+   "confidence": "LOW"
+  },
+  "rag-021": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "rag-022": {
+   "ask_rank": 1,
+   "confidence": "MEDIUM"
+  },
+  "rag-023": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-024": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "rag-025": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-026": {
+   "ask_rank": 2,
+   "confidence": "LOW"
+  },
+  "rag-027": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-028": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "rag-029": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "rag-030": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "rag-031": {
+   "ask_rank": 2,
+   "confidence": "LOW"
+  },
+  "rag-032": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-033": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-034": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-035": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-036": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-037": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-038": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-039": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "rag-040": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rag-041": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "rag-042": {
+   "ask_rank": null,
+   "confidence": "MEDIUM"
+  },
+  "rag-043": {
+   "ask_rank": null,
+   "confidence": "HIGH"
+  },
+  "rag-044": {
+   "ask_rank": null,
+   "confidence": "LOW"
+  },
+  "rag-045": {
+   "ask_rank": null,
+   "confidence": "LOW"
+  },
+  "rag-046": {
+   "ask_rank": null,
+   "confidence": "LOW"
+  },
+  "rust-001": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-002": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-003": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-004": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-005": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-006": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-007": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-008": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-009": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-010": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-011": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-012": {
+   "ask_rank": 1,
+   "confidence": "MEDIUM"
+  },
+  "rust-013": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-014": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-015": {
+   "ask_rank": 1,
+   "confidence": "MEDIUM"
+  },
+  "rust-016": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-017": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-018": {
+   "ask_rank": 1,
+   "confidence": "MEDIUM"
+  },
+  "rust-019": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-020": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-021": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "rust-022": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-023": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-024": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-025": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-026": {
+   "ask_rank": 2,
+   "confidence": "LOW"
+  },
+  "rust-027": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-028": {
+   "ask_rank": 1,
+   "confidence": "MEDIUM"
+  },
+  "rust-029": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-030": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-031": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-032": {
+   "ask_rank": 2,
+   "confidence": "HIGH"
+  },
+  "rust-033": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-034": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "rust-035": {
+   "ask_rank": 1,
+   "confidence": "LOW"
+  },
+  "rust-036": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-037": {
+   "ask_rank": 1,
+   "confidence": "HIGH"
+  },
+  "rust-038": {
+   "ask_rank": null,
+   "confidence": "LOW"
+  },
+  "rust-039": {
+   "ask_rank": null,
+   "confidence": "HIGH"
+  },
+  "rust-040": {
+   "ask_rank": null,
+   "confidence": "LOW"
+  },
+  "rust-041": {
+   "ask_rank": null,
+   "confidence": "LOW"
+  },
+  "rust-042": {
+   "ask_rank": null,
+   "confidence": "HIGH"
+  }
+ },
+ "questions": 120,
+ "refusal": {
+  "answerable_confidence": {
+   "HIGH": 79,
+   "LOW": 21,
+   "MEDIUM": 6
+  },
+  "answerable_low": 0.19811320754716982,
+  "high_precision": 0.9873417721518988,
+  "unanswerable_confidence": {
+   "HIGH": 3,
+   "LOW": 10,
+   "MEDIUM": 1
+  },
+  "unanswerable_low": 0.7142857142857143
+ },
+ "reviewed": 0,
+ "stages": {
+  "ask": {
+   "context_recall": 0.9732704402515724,
+   "hit@1": 0.9339622641509434,
+   "hit@3": 1.0,
+   "hit@5": 1.0,
+   "mrr": 0.9654088050314465,
+   "ndcg@10": 0.9596262710536281,
+   "recall@1": 0.8364779874213837,
+   "recall@3": 0.9811320754716981,
+   "recall@5": 0.9811320754716981
+  },
+  "bm25": {
+   "hit@1": 0.7547169811320755,
+   "hit@10": 0.9811320754716981,
+   "hit@20": 1.0,
+   "hit@3": 0.9339622641509434,
+   "hit@5": 0.9622641509433962,
+   "hit@50": 1.0,
+   "mrr": 0.849060687739933,
+   "ndcg@10": 0.8653863488359376,
+   "recall@1": 0.690251572327044,
+   "recall@10": 0.9591194968553459,
+   "recall@20": 1.0,
+   "recall@3": 0.8977987421383649,
+   "recall@5": 0.9308176100628931,
+   "recall@50": 1.0
+  },
+  "fused": {
+   "hit@1": 0.8962264150943396,
+   "hit@10": 1.0,
+   "hit@20": 1.0,
+   "hit@3": 0.9622641509433962,
+   "hit@5": 0.9811320754716981,
+   "mrr": 0.9332659478885893,
+   "ndcg@10": 0.9385157350927851,
+   "recall@1": 0.8034591194968554,
+   "recall@10": 0.9952830188679245,
+   "recall@20": 1.0,
+   "recall@3": 0.9308176100628931,
+   "recall@5": 0.9685534591194969
+  },
+  "reranked": {
+   "hit@1": 0.9245283018867925,
+   "hit@3": 1.0,
+   "hit@5": 1.0,
+   "mrr": 0.960691823899371,
+   "ndcg@10": 0.9561444762760004,
+   "recall@1": 0.8270440251572327,
+   "recall@3": 0.9811320754716981,
+   "recall@5": 0.9811320754716981
+  },
+  "search": {
+   "hit@1": 0.6981132075471698,
+   "hit@3": 0.6981132075471698,
+   "hit@5": 0.6981132075471698,
+   "mrr": 0.6981132075471698,
+   "ndcg@10": 0.6690944736322736,
+   "recall@1": 0.6336477987421384,
+   "recall@3": 0.6619496855345912,
+   "recall@5": 0.6619496855345912
+  },
+  "vector": {
+   "hit@1": 0.8867924528301887,
+   "hit@10": 0.9811320754716981,
+   "hit@20": 1.0,
+   "hit@3": 0.9528301886792453,
+   "hit@5": 0.9811320754716981,
+   "hit@50": 1.0,
+   "mrr": 0.9246699841039463,
+   "ndcg@10": 0.9320911602222361,
+   "recall@1": 0.789308176100629,
+   "recall@10": 0.9811320754716981,
+   "recall@20": 1.0,
+   "recall@3": 0.9261006289308177,
+   "recall@5": 0.9764150943396226,
+   "recall@50": 1.0
+  }
+ },
+ "tolerance": 0.02
+}
