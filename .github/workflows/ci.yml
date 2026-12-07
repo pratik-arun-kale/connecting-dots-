@@ -103,7 +103,7 @@ jobs:
           pip install -r requirements-dev.txt
       # The full ruleset in pyproject.toml. `ruff format` is not enforced:
       # much of the code is hand-aligned in columns on purpose.
-      - run: ruff check app main.py tests scripts
+      - run: ruff check app main.py tests scripts evals
       # Report-only until the existing errors are fixed; then drop
       # continue-on-error so a type error fails the build.
       - name: mypy (report only)
