@@ -104,7 +104,27 @@ The estimates assume one developer working full time.
 
 ---
 
-## E1 — Retrieval metrics (day 2)
+## E1 — Retrieval metrics (day 2)  ·  ✅ Done Dec 7 (numbers provisional until E0 is reviewed)
+
+*[run_retrieval.py](../services/api/evals/run_retrieval.py), gate [test_retrieval_quality.py](../services/api/tests/evals/test_retrieval_quality.py), baseline [retrieval.md](../services/api/evals/baselines/retrieval.md). The local network blocks Postgres (port 5432) to Neon, so the eval runs in CI instead: [evals.yml](../.github/workflows/evals.yml) runs it on pushes to `eval/**` branches and committed the first baseline. First results (answerable questions, scored on notes):*
+
+| | Ask AI R@5 | Ask AI MRR | Context recall | Search R@5 | Answerable graded LOW | Unanswerable graded LOW |
+|---|---|---|---|---|---|---|
+| Dec 7 baseline | 98.1% | 96.5% | 97.3% | 66.2% | **19.8%** (21 of 106) | 71.4% (10 of 14) |
+
+*What it shows:*
+- ***Ranking is good, the score cut-off is not.*** *The right note is in Ask AI's top 3 for 98% of questions, yet 21 answerable questions are graded LOW. Ask AI then replies "couldn't find" without calling the LLM. Conversation search drops every chunk whose reranker score is ≤ 0 (`_filter_positive_chunks`), which is why it finds only 6% of paraphrased questions. Both use a fixed cut-off of 0 on the cross-encoder's raw score, and paraphrases score below 0 even when ranked first. This is the first thing to tune (new item E1.4).*
+- *3 of the 14 unanswerable questions get HIGH confidence: confident answers where the notes say nothing.*
+- *The numbers are optimistic. Each project has only 9–19 notes, so recall@20 is trivially 100%, and the questions were written with the notes in view.*
+- *Scoring on notes hides the code cut-off: the 4 questions whose fact sits in a dropped code tail still "find" their note through its other chunks. E3's answer correctness will show them failing.*
+
+### E1.4 Tune the confidence and search cut-offs  ·  Medium  ·  *next, after review*
+- **Why:** the cut-off at 0 refuses about 1 in 5 answerable questions and hides most paraphrased matches from search.
+- **Steps:**
+  1. Record the top reranker score and the margin to second place for every question in the report.
+  2. Choose the cut-off that keeps unanswerable questions graded LOW while refusing fewest answerable ones. Options: a lower fixed value, or a rule that also uses BM25 and vector agreement, as `_grade` already does for MEDIUM.
+  3. Apply the same idea to search's filter.
+- **Done when:** answerable graded LOW drops well below 10%, unanswerable graded LOW does not fall below today's 71%, and a new baseline is saved.
 
 No OpenAI calls, so this is free, repeatable and fast enough for CI.
 
