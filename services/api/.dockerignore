@@ -9,6 +9,7 @@ data/
 
 # Not needed to run the API.
 tests/
+evals/
 htmlcov/
 .coverage
 .pytest_cache/
